@@ -1,0 +1,48 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:AvaloniaApplication8.ViewModels"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        x:Class="AvaloniaApplication8.Views.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Icon="/Assets/avalonia-logo.ico"
+        Title="AvaloniaApplication8">
+    <Grid RowDefinitions="* auto auto" ColumnDefinitions="* *">
+        <Image Source="{Binding ImageField}">
+            <Image.Styles>
+                <Style Selector="Image">
+                    <Style.Animations>
+                        <Animation Duration="{Binding Time}"
+                                   IterationCount="100">
+                            <KeyFrame Cue="100%">
+                                <Setter Property="RotateTransform.Angle" Value="360" />
+                                <Setter Property="ScaleTransform.ScaleX" Value="{Binding Scale}"/>
+                                <Setter Property="ScaleTransform.ScaleY" Value="{Binding Scale}"/>
+                            </KeyFrame>
+                        </Animation>
+                    </Style.Animations>
+                </Style>
+            </Image.Styles>
+        </Image>
+        <Image Grid.Column="1" Source="{Binding ImageField}">
+            <Image.Styles>
+                <Style Selector="Image">
+                    <Style.Animations>
+                        <Animation Duration="{Binding Time}"
+                                   IterationCount="100">
+                            <KeyFrame Cue="100%">
+                                <Setter Property="RotateTransform.Angle" Value="360" />
+                                <Setter Property="ScaleTransform.ScaleX" Value="{Binding Scale}"/>
+                                <Setter Property="ScaleTransform.ScaleY" Value="{Binding Scale}"/>
+                            </KeyFrame>
+                        </Animation>
+                    </Style.Animations>
+                </Style>
+            </Image.Styles>
+        </Image>
+        <TextBox Grid.Row="1" Text="{Binding Time}" Watermark="Время вращения" />
+        <TextBox Grid.Row="2" Text="{Binding Scale}" Watermark="Масштабирование"/>
+    </Grid>
+
+</Window>
